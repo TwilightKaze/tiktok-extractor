@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+    h3 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      color: #333;
+    }
+    .controls {
+      margin-bottom: 8px;
+      display: flex;
+      gap: 5px;
+    }
+    button {
+      padding: 6px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 3px;
+      flex: 1;
+    }
+    button:hover {
+      background: #f0f0f0;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .status {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 8px;
+      padding: 4px;
+      background: #f5f5f5;
+      border-radius: 3px;
+    }
+    .links-container {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      padding: 5px;
+      background: #fafafa;
+      border-radius: 3px;
+    }
+    .link-item {
+      font-size: 11px;
+      padding: 5px;
+      margin-bottom: 3px;
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 2px;
+      word-break: break-all;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .link-type {
+      font-weight: bold;
+      color: #666;
+      margin-right: 5px;
+    }
+    .video { color: #e01e5a; }
+    .photo { color: #36a64f; }
+    .copy-btn {
+      padding: 2px 6px;
+      font-size: 10px;
+      margin-left: 5px;
+      flex-shrink: 0;
+    }
+    .link-url {
+      flex-grow: 1;
+      margin-right: 5px;
+    }
+    .empty {
+      text-align: center;
+      color: #999;
+      font-size: 11px;
+      padding: 20px;
+    }
+    .copy-success {
+      background: #4caf50 !important;
+      color: white !important;
+      border-color: #4caf50 !important;
+    }
+  </style>
+</head>
+<body>
+  <h3>TikTok链接提取器</h3>
+  
+  <div class="controls">
+    <button id="startBtn">开始滚动</button>
+    <button id="stopBtn" disabled>停止滚动</button>
+    <button id="clearBtn">清空列表</button>
+  </div>
+  
+  <div class="controls">
+    <button id="copyAllBtn" disabled>复制全部链接</button>
+    <button id="copyVideoBtn" disabled>仅复制视频</button>
+    <button id="copyPhotoBtn" disabled>仅复制图片</button>
+  </div>
+  
+  <div class="status" id="status">等待开始...</div>
+  
+  <div class="links-container" id="linksContainer">
+    <div class="empty">暂无提取的链接</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
